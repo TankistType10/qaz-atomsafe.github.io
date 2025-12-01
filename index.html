@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>QazAtomSafe – Ядролық қауіпсіздік платформасы</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="QazAtomSafe – Қазақстандағы ядролық қауіпсіздік және уран өндірісі туралы ғылыми-негізделген ақпараттық платформа.">
+    <style>
+        :root {
+            --bg: #050816;
+            --bg-alt: #0b1020;
+            --accent: #2f80ed;
+            --accent-soft: rgba(47, 128, 237, 0.15);
+            --accent-strong: #1b62c0;
+            --text-main: #f5f7ff;
+            --text-muted: #b5bfd9;
+            --card-bg: #111827;
+            --border-soft: rgba(148, 163, 184, 0.3);
+            --danger: #e63946;
+            --success: #22c55e;
+            --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.8);
+            --radius-lg: 18px;
+            --radius-xl: 26px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000 100%);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(16px);
+            background: linear-gradient(to bottom, rgba(2, 6, 23, 0.96), rgba(2, 6, 23, 0.85));
+            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        .nav-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 14px;
+            background: radial-gradient(circle at 20% 0, #60a5fa, #1e40af 35%, #020617 80%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 26px rgba(37, 99, 235, 0.6);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-text-main {
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            font-size: 17px;
+        }
+
+        .logo-text-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .nav-links a {
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all 0.18s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+            border-color: rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .nav-links a.primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.65);
+        }
+
+        .nav-links a.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 40px rgba(37, 99, 235, 0.9);
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 36px 18px 40px;
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.2), transparent 55%);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 0, #22c55e, #166534 70%);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.9);
+        }
+
+        .hero-title {
+            font-size: clamp(28px, 4vw, 34px);
+            font-weight: 800;
+            margin: 14px 0 8px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 450px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+            color: #fff;
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.7);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 20px 45px rgba(37, 99, 235, 0.95);
+        }
+
+        .btn-ghost {
+            background: rgba(15, 23, 42, 0.8);
+            border-color: rgba(148, 163, 184, 0.35);
+            color: var(--text-muted);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(15, 23, 42, 0.95);
+            color: #e5e7eb;
+        }
+
+        .hero-meta {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .hero-meta-block {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .hero-meta-pill {
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        /* HERO RIGHT CARD */
+
+        .hero-card {
+            border-radius: var(--radius-xl);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.2), transparent 55%),
+                        radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.16), transparent 55%),
+                        rgba(15, 23, 42, 0.96);
+            padding: 18px 18px 14px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .hero-chip {
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: var(--text-muted);
+        }
+
+        .hero-card-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-pill {
+            font-size: 10px;
+            border-radius: 999px;
+            padding: 3px 8px;
+        }
+
+        .status-pill.green {
+            background: rgba(22, 163, 74, 0.18);
+            color: #bbf7d0;
+            border: 1px solid rgba(34, 197, 94, 0.5);
+        }
+
+        .hero-card-body {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .hero-list {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding-left: 17px;
+            margin: 8px 0 10px;
+        }
+
+        .hero-list li {
+            margin-bottom: 4px;
+        }
+
+        .hero-tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .hero-tag {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+        }
+
+        .hero-mini-stat {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.45);
+            background: rgba(15, 23, 42, 0.95);
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+
+        .hero-mini-stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+        }
+
+        .hero-chart {
+            margin-top: 8px;
+            height: 80px;
+            border-radius: 14px;
+            border: 1px dashed rgba(148, 163, 184, 0.5);
+            background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.15), transparent 55%),
+                        rgba(15, 23, 42, 0.9);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-chart-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.24) 1px, transparent 1px),
+                linear-gradient(to top, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+            background-size: 18px 18px;
+            opacity: 0.4;
+        }
+
+        .hero-chart-line {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            padding: 8px 8px 6px;
+        }
+
+        .hero-chart-bar {
+            flex: 1;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.95), rgba(37, 99, 235, 0.9));
+            opacity: 0.9;
+        }
+
+        .hero-chart-bar:nth-child(1) { height: 22%; }
+        .hero-chart-bar:nth-child(2) { height: 40%; }
+        .hero-chart-bar:nth-child(3) { height: 70%; }
+        .hero-chart-bar:nth-child(4) { height: 83%; }
+        .hero-chart-bar:nth-child(5) { height: 60%; }
+
+        /* GENERIC SECTION */
+
+        .section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 10px 18px 24px;
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 14px;
+        }
+
+        .section-kicker {
+            font-size: 11px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: var(--text-muted);
+            max-width: 520px;
+        }
+
+        /* CARDS GRID */
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-soft);
+            background: linear-gradient(to bottom right, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.96));
+            padding: 14px 14px 12px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.85);
+            font-size: 13px;
+        }
+
+        .card h3 {
+            font-size: 15px;
+            margin: 0 0 6px;
+        }
+
+        .card p {
+            margin: 0 0 8px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .card ul {
+            padding-left: 18px;
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .chip {
+            border-radius: 999px;
+            padding: 3px 8px;
+            font-size: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: var(--text-muted);
+        }
+
+        /* TEAM */
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .member-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: radial-gradient(circle at 0 0, rgba(96, 165, 250, 0.16), transparent 55%),
+                        rgba(15, 23, 42, 0.96);
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .member-role {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* IMPACT */
+
+        .impact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+            gap: 18px;
+        }
+
+        .impact-card {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: rgba(15, 23, 42, 0.96);
+            padding: 14px;
+            font-size: 12px;
+        }
+
+        .impact-list {
+            padding-left: 18px;
+            margin: 6px 0 0;
+            color: var(--text-muted);
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        .contact-card, .contact-form {
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: rgba(15, 23, 42, 0.96);
+            padding: 14px;
+            font-size: 12px;
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 3px;
+            color: var(--text-muted);
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            padding: 7px 9px;
+            font-family: inherit;
+            font-size: 12px;
+            background: rgba(15, 23, 42, 0.95);
+            color: var(--text-main);
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.6);
+        }
+
+        .small-note {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: auto;
+            padding: 12px 16px 16px;
+            border-top: 1px solid rgba(148, 163, 184, 0.3);
+            background: rgba(2, 6, 23, 0.97);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                padding-top: 26px;
+            }
+            .hero-card {
+                order: -1;
+            }
+            .cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .impact-layout {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                justify-content: flex-start;
+            }
+            .cards-grid,
+            .team-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <div>
+                    <div class="logo-text-main">QazAtomSafe</div>
+                    <div class="logo-text-sub">Ядролық қауіпсіздік платформасы</div>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="#about">Жоба</a>
+                <a href="#goals">Мақсаттар</a>
+                <a href="#services">Қызметтер</a>
+                <a href="#team">Команда</a>
+                <a href="#impact">Әлеуметтік маңызы</a>
+                <a href="#contact">Байланыс</a>
+                <a href="#demo" class="primary">Демо-карта</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section class="hero">
+            <div>
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Стартап–жоба · Ядролық қауіпсіздік · EdTech
+                </div>
+                <h1 class="hero-title">
+                    Цифрлық платформа <span>ядролық қауіпсіздік</span> туралы
+                </h1>
+                <p class="hero-subtitle">
+                    QazAtomSafe – Қазақстандағы ядролық энергетика, уран өндірісі және радиациялық қауіпсіздік бойынша
+                    ғылыми-негізделген ақпарат ұсынатын веб-платформа. Басты мақсатымыз – қоғамдағы мифтерді азайтып,
+                    нақты деректерге сүйенген диалог құру.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#services" class="btn btn-primary">
+                        Платформаның мүмкіндіктері
+                    </a>
+                    <a href="#contact" class="btn btn-ghost">
+                        Университет жобасы ретінде
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="hero-meta-block">
+                        <span class="hero-meta-pill">Мамандықпен байланыс</span>
+                        <span>Ядролық инженерия · Экология</span>
+                    </div>
+                    <div class="hero-meta-block">
+                        <span class="hero-meta-pill">Тіл</span>
+                        <span>Қазақша · Орысша материалдар</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="hero-card">
+                <div class="hero-card-header">
+                    <div>
+                        <div class="hero-chip">Деректер панелі · Demo</div>
+                        <div class="hero-card-title">QazAtomSafe мониторинг виджеті</div>
+                    </div>
+                    <div class="status-pill green">
+                        Live · 24/7
+                    </div>
+                </div>
+
+                <div class="hero-card-body">
+                    <div>
+                        <ul class="hero-list">
+                            <li>Радиациялық фон туралы түсінікті инфографика;</li>
+                            <li>Уран кеніштері бойынша экологиялық көрсеткіштер;</li>
+                            <li>Халыққа арналған «мифтер vs фактілер» модулі.</li>
+                        </ul>
+                        <div class="hero-tag-row">
+                            <span class="hero-tag">GIS карта</span>
+                            <span class="hero-tag">IAEA стандарттары</span>
+                            <span class="hero-tag">STEM білім</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="hero-mini-stat">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span>Радиациялық фон (орташа)</span>
+                                <strong>0.12 µSv/сағ</strong>
+                            </div>
+                            <div class="hero-mini-stat-row">
+                                <span>Қауіпсіздік деңгейі:</span>
+                                <span style="color: #4ade80;">Нормада</span>
+                            </div>
+                            <div class="hero-mini-stat-row">
+                                <span>Жаңарту:</span>
+                                <span>Realtime · Demo</span>
+                            </div>
+                        </div>
+                        <div class="hero-chart" id="demo">
+                            <div class="hero-chart-grid"></div>
+                            <div class="hero-chart-line">
+                                <div class="hero-chart-bar"></div>
+                                <div class="hero-chart-bar"></div>
+                                <div class="hero-chart-bar"></div>
+                                <div class="hero-chart-bar"></div>
+                                <div class="hero-chart-bar"></div>
+                            </div>
+                        </div>
+                        <div class="small-note">
+                            * Бұл график оқу мақсатында демонстрациялық түрде жасалған.
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- GOALS -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <div class="section-kicker">Жоба туралы</div>
+                <div class="section-title">QazAtomSafe дегеніміз не?</div>
+                <p class="section-description">
+                    Жоба – ядролық қауіпсіздік, радиациялық қорғаныс және уран өнеркәсібі туралы ақпаратты
+                    жүйелейтін, визуалдайтын және қарапайым тілмен түсіндіретін университеттік стартап–жоба.
+                </p>
+            </div>
+        </section>
+
+        <section id="goals" class="section">
+            <div class="section-header">
+                <div class="section-kicker">Миссия</div>
+                <div class="section-title">Жобаның мақсаты мен міндеттері</div>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Басты мақсат</h3>
+                    <p>
+                        Қазақстан қоғамында ядролық қауіпсіздік мәдениетін қалыптастыру және ғылыми-негізделген ақпаратқа
+                        қолжетімді цифрлық орта жасау.
+                    </p>
+                    <div class="chip-row">
+                        <span class="chip">Қауіпсіздік мәдениеті</span>
+                        <span class="chip">Ashyk bilim</span>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <h3>Ақпараттық міндеттер</h3>
+                    <p>Платформада:</p>
+                    <ul>
+                        <li>радиация және ядролық технологиялар туралы мақалалар;</li>
+                        <li>ұлттық және халықаралық нормативтерге шолу;</li>
+                        <li>инфографика және түсіндіру видеолары жоспарланған.</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Білім беру міндеттері</h3>
+                    <p>
+                        Студенттер мен мектеп оқушыларына арналған қысқа оқу модульдері, презентациялар және тесттер
+                        арқылы STEM–бағытты нығайту.
+                    </p>
+                    <div class="chip-row">
+                        <span class="chip">STEM</span>
+                        <span class="chip">EdTech</span>
+                        <span class="chip">School&Uni</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="section">
+            <div class="section-header">
+                <div class="section-kicker">Функционал</div>
+                <div class="section-title">QazAtomSafe ұсынатын қызметтер</div>
+                <p class="section-description">
+                    Платформа бірнеше негізгі модульге бөлінген, әрқайсысы нақты аудиторияға – студенттерге, мұғалімдерге
+                    және қарапайым азаматтарға бағытталған.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>Ақпараттық база</h3>
+                    <p>
+                        Ядролық қауіпсіздік, радиация бірліктері, уранның өмірлік циклі және АЭС қауіпсіздік жүйелері
+                        туралы қысқа, түсінікті мақалалар.
+                    </p>
+                    <ul>
+                        <li>FAQ форматындағы материалдар;</li>
+                        <li>Мифтер мен фактілер бөлімі;</li>
+                        <li>Сілтемелер: IAEA, ҚР заңнамасы.</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Оқу модульдері</h3>
+                    <p>
+                        Университет курстарымен үйлесімді мини–модульдер: презентациялар, тест тапсырмалары, зертханалық
+                        жұмыстарға идеялар.
+                    </p>
+                    <ul>
+                        <li>Quiz–форматтағы тесттер;</li>
+                        <li>Әдістемелік ұсыныстар;</li>
+                        <li>Оқытушыларға арналған ресурс.</li>
+                    </ul>
+                </article>
+
+                <article class="card">
+                    <h3>Интерактивті карта</h3>
+                    <p>
+                        Уран кен орындары, зертханалар және мониторинг пункттері белгіленген GIS–көрсетілім (демо
+                        нұсқасы веб-сайтта макет ретінде беріледі).
+                    </p>
+                    <ul>
+                        <li>Географиялық визуализация;</li>
+                        <li>Экологиялық көрсеткіштер;</li>
+                        <li>Қауіпсіздік деңгейі бойынша түс шкаласы.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- TEAM -->
+        <section id="team" class="section">
+            <div class="section-header">
+                <div class="section-kicker">Команда</div>
+                <div class="section-title">Жоба командасы</div>
+                <p class="section-description">
+                    Рөлдер нақты бөлінеді – бұл стартаптың құрылымын көрсетеді және әр қатысушының жауапкершілігін
+                    айқындайды. Мұнда өз тобыңның есімдерін қоса аласың.
+                </p>
+            </div>
+
+            <div class="team-grid">
+                <article class="member-card">
+                    <h3>Жоба жетекшісі</h3>
+                    <div class="member-role">Project Lead</div>
+                    <p>
+                        Жобаның жалпы стратегиясына, мазмұн бағытына және университет алдындағы есептілікке жауап береді.
+                        Платформаның мақсаттарына сай дамуын бақылайды.
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <h3>Техникалық бөлім жетекшісі</h3>
+                    <div class="member-role">Technical Lead · Web</div>
+                    <p>
+                        Веб-сайт архитектурасын, құрылымын, интерфейсін және болашақта деректер базасына қосылу
+                        мүмкіндігін жобалайды.
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <h3>Ғылыми контент сарапшысы</h3>
+                    <div class="member-role">Content & Research</div>
+                    <p>
+                        Ядролық қауіпсіздік, радиация, экология бойынша мәтіндерді әзірлейді. Ресми дереккөздер мен
+                        ғылыми мақалаларға сүйенеді.
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <h3>Дизайн және медиа маманы</h3>
+                    <div class="member-role">Design & Media</div>
+                    <p>
+                        Визуалды стильді, инфографика, иллюстрация және презентация материалдарын жасайды. Пайдаланушы
+                        тәжірибесін жақсартады.
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <h3>Қоғаммен байланыс менеджері</h3>
+                    <div class="member-role">Communications</div>
+                    <p>
+                        Әлеуметтік желілердегі парақшаларды жүргізеді, аудиториямен кері байланыс орнатады және
+                        ұсыныстарды жинақтайды.
+                    </p>
+                </article>
+
+                <article class="member-card">
+                    <h3>Кеңесші–маман (опция)</h3>
+                    <div class="member-role">Advisor · Mentor</div>
+                    <p>
+                        Университет оқытушысы немесе салалық маман ретінде жобаның ғылыми дұрыстығын тексеріп, кеңес
+                        беріп отырады.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- IMPACT -->
+        <section id="impact" class="section">
+            <div class="section-header">
+                <div class="section-kicker">Әлеуметтік әсер</div>
+                <div class="section-title">Жобаның қоғамдық маңызы</div>
+            </div>
+
+            <div class="impact-layout">
+                <article class="impact-card">
+                    <h3>Неге бұл маңызды?</h3>
+                    <p>
+                        Ядролық қауіпсіздік – тек инженерлердің емес, бүкіл қоғамның мәселесі. Ақпараттық вакуум
+                        көбінесе жалған қорқынышқа, сенімсіздікке және шешім қабылдауда қателіктерге әкеледі.
+                    </p>
+                    <ul class="impact-list">
+                        <li>Радиацияға қатысты стереотиптерді азайту;</li>
+                        <li>Ғылыми ойлауды және сыни талдауды дамыту;</li>
+                        <li>Экологиялық жауапкершілік мәдениетін қалыптастыру;</li>
+                        <li>Қазақстанның энергетикалық қауіпсіздігіне жанама үлес қосу.</li>
+                    </ul>
+                </article>
+
+                <article class="impact-card">
+                    <h3>Күтілетін нәтиже</h3>
+                    <p>
+                        Жоба арқылы жастар арасында ядролық технологияларға деген объективті көзқарас қалыптасып, STEM
+                        саласына қызығушылық артады деп күтеміз.
+                    </p>
+                    <ul class="impact-list">
+                        <li>Университет ішінде пилоттық жоба;</li>
+                        <li>Кейін мектептерге арналға версия;</li>
+                        <li>Қарапайым азаматқа арналған түсінікті ресурс.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="section-header">
+                <div class="section-kicker">Байланыс</div>
+                <div class="section-title">Бізбен байланысу</div>
+                <p class="section-description">
+                    Бұл блокты презентацияда просто көрсетуге болады – на практике форманы кейін нақты почтаға
+                    байлауға болады. Қазір оқу мақсатында макет ретінде.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+                <article class="contact-card">
+                    <h3>Жоба реквизиттері</h3>
+                    <p>
+                        Университет: ____________________<br>
+                        Факультет: Энергетика / Ядролық инженерия<br>
+                        Қала: Алматы
+                    </p>
+                    <p>
+                        Электронды пошта (мысалы):<br>
+                        <strong>info@qazatomsafe.kz</strong><br><br>
+                        Әлеуметтік желі (мысалы):<br>
+                        <strong>Instagram: @qazatomsafe</strong>
+                    </p>
+                    <p class="small-note">
+                        * Қажетіне қарай нақты электронды поштаны, топ атауын және қатысушылардың есімдерін енгізе
+                        аласың.
+                    </p>
+                </article>
+
+                <article class="contact-form">
+                    <h3>Кері байланыс формасы (макет)</h3>
+                    <form onsubmit="event.preventDefault(); alert('Бұл демо-форма. Оқу үшін жасалған.');">
+                        <div class="field">
+                            <label for="name">Атыңыз</label>
+                            <input id="name" type="text" placeholder="Атыңызды жазыңыз">
+                        </div>
+                        <div class="field">
+                            <label for="email">Электронды пошта</label>
+                            <input id="email" type="email" placeholder="email@example.com">
+                        </div>
+                        <div class="field">
+                            <label for="message">Хабарлама</label>
+                            <textarea id="message" placeholder="Сұрағыңыз немесе ұсынысыңыз"></textarea>
+                        </div>
+                            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+                                Хабарлама жіберу (Demo)
+                            </button>
+                        <div class="small-note" style="margin-top:6px;">
+                            Форма JavaScript арқылы тек ескерту терезесін шығарады – бұл оқу мақсатында жасалған
+                            демо-нұсқа.
+                        </div>
+                    </form>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div>© 2025 QazAtomSafe · Университеттік стартап–жоба</div>
+            <div>Ядролық қауіпсіздік – ортақ жауапкершілік</div>
+        </div>
+    </footer>
+</div>
+</body>
+</html>
